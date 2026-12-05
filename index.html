@@ -24,13 +24,12 @@ function guardarClave(){let k=$('api').value.trim();if(!k)return $('claveEstado'
 function borrarClave(){localStorage.removeItem('vertice_api');$('api').value='';$('claveEstado').textContent='Clave eliminada.'}
 
 async function buscar(){
-  let q=$('q').value.trim(),k=localStorage.getItem('vertice_api');
-  if(!q)return $('estado').textContent='Escribí un tema.';
-  if(!k){$('estado').textContent='Primero configurá tu clave API.';go('ajustes');return}
+  let q=$('q').value.trim();
+if(!q)return $('estado').textContent='Escribí un tema.';
   $('estado').textContent='Buscando…';
   try{
-    let u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&safeSearch=moderate&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(k);
-    let r=await fetch(u),d=await r.json();
+
+ let u='https://vertice-api.leandrogonzalez170891.workers.dev/?q='+encodeURIComponent(q);   let r=await fetch(u),d=await r.json();
     if(!r.ok)throw Error(d.error?.message||'Error de API');
     let items=(d.items||[]).filter(v=>v?.id?.videoId);
     $('resultados').innerHTML=items.map(v=>{

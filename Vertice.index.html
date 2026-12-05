@@ -1,0 +1,110 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VÉRTICE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d18;color:#f4f6ff;font:15px system-ui}header{padding:16px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#101728;border-bottom:1px solid #293550;position:sticky;top:0}b.logo{font-size:24px;letter-spacing:5px}b.logo span{color:#22d3ee}main{max-width:1100px;margin:auto;padding:25px 16px}h1{font-size:clamp(36px,7vw,62px);line-height:1.05}h2{margin-top:35px}p{color:#b6c0d5}button,a{background:#222d46;color:white;border:1px solid #3b4968;padding:10px 14px;border-radius:10px;cursor:pointer;text-decoration:none}button.primary{background:#704ce5;border:0}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #394663;background:#0c1322;color:white;font:inherit}.search,.row{display:flex;gap:9px;flex-wrap:wrap}.search input{flex:1;min-width:200px}.panel{background:#141d30;border:1px solid #2b3854;padding:16px;border-radius:15px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.thumb{aspect-ratio:16/9;background:linear-gradient(130deg,#354575,#182038,#633b8a);border-radius:10px;display:grid;place-items:center;font-size:40px}.small{font-size:12px;color:#aebbd2}.notice{padding:12px;background:#302714;color:#ffe3a1;border-radius:10px}.status{color:#5de0ed;white-space:pre-wrap}.video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}.hidden{display:none}section{scroll-margin-top:85px;margin-top:32px}@media(max-width:650px){header{position:static}.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><b class="logo">VÉR<span>T</span>ICE</b><div><button type="button" onclick="go('explorar')">Explorar</button> <button type="button" onclick="go('studio')">Studio</button> <button type="button" onclick="go('ajustes')">Ajustes</button></div></header>
+<main><div><p style="color:#22d3ee;letter-spacing:3px">DESCUBRÍ · INSPIRATE · CREÁ</p><h1>Todo lo que querés ver.<br><span style="color:#22d3ee">Todo lo que podés crear.</span></h1><p>Un espacio para descubrir videos y convertir ideas en contenido.</p>
+<div class="search"><input id="q" placeholder="Buscar videos: fútbol, música, tutoriales…" onkeydown="if(event.key==='Enter')buscar()"><button type="button" class="primary" onclick="buscar()">Buscar</button></div>
+<div class="row"><button type="button" onclick="quick('inteligencia artificial')">IA</button><button type="button" onclick="quick('fútbol')">Fútbol</button><button type="button" onclick="quick('documentales')">Documentales</button><button type="button" onclick="quick('rock clásico')">Rock</button><button type="button" onclick="quick('electricidad tutorial')">Tutoriales</button></div>
+<p class="notice">Para buscar en YouTube necesitás una clave de YouTube Data API v3. Este prototipo no descarga videos: usa resultados y reproductor oficial cuando están habilitados.</p></div>
+<section id="explorar"><h2>Explorar videos</h2><div id="resultados" class="grid"><div class="panel"><div class="thumb">▶</div><h3>Tu búsqueda empieza acá</h3><p>Configurá la clave API en Ajustes.</p></div></div><p id="estado" class="status"></p><div id="playerBox" class="panel hidden"><h3 id="titulo"></h3><iframe id="player" class="video" title="Reproductor de video de VÉRTICE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p><a id="abrirYoutube" target="_blank" rel="noopener noreferrer">Si no reproduce aquí, abrir en YouTube ↗</a></p></div></section>
+<section id="studio"><p style="color:#22d3ee">VÉRTICE STUDIO</p><h2>Convertí una idea en un proyecto</h2><div class="two"><div class="panel"><h3>Generador de ideas</h3><input id="tema" placeholder="Tema del contenido"><p><select id="formato"><option>Video corto</option><option>Video largo</option><option>Publicidad</option><option>Documental</option></select></p><select id="estilo"><option>Impactante</option><option>Educativo</option><option>Misterioso</option><option>Humorístico</option><option>Cinematográfico</option></select><p><button type="button" class="primary" onclick="crearIdea()">Generar idea</button></p><div id="ideaOut"></div></div>
+<div class="panel"><h3>Título y descripción</h3><textarea id="resumen" rows="4" placeholder="¿De qué trata tu video?"></textarea><p><button type="button" class="primary" onclick="crearTexto()">Crear propuesta</button></p><div id="textoOut"></div></div></div>
+<div class="panel"><div class="row"><h3 style="flex:1">Mis ideas guardadas</h3><button type="button" onclick="exportar()">Exportar TXT</button><button type="button" onclick="vaciar()">Vaciar</button></div><div id="guardadas"></div></div><p class="small">El Studio usa plantillas locales. La conexión con una IA generativa real será una etapa posterior.</p></section>
+<section id="ajustes"><h2>Configuración</h2><div class="two"><div class="panel"><h3>YouTube Data API v3</h3><p>Creá un proyecto en Google Cloud, habilitá YouTube Data API v3 y generá una clave.</p><input id="api" type="password" placeholder="Pegá tu clave API"><p><button type="button" class="primary" onclick="guardarClave()">Guardar clave</button> <button type="button" onclick="borrarClave()">Borrar</button></p><p id="claveEstado" class="status"></p><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Abrir Google Cloud Console ↗</a><p class="small">La clave se guarda localmente en este navegador. Para lanzar el servicio necesitaremos un backend y restricciones de seguridad.</p></div><div class="panel"><h3>Próximas etapas</h3><ul><li>IA real para crear imágenes y videos.</li><li>Usuarios, perfiles y canales.</li><li>Subida legal de contenido propio.</li><li>Almacenamiento, moderación y seguridad.</li><li>Monetización y escalabilidad.</li></ul></div></div></section>
+<p class="small">VÉRTICE es un prototipo independiente, no afiliado a YouTube ni Google. Respetá los derechos de autor y las condiciones de uso.</p></main>
+<script>
+const $=x=>document.getElementById(x);
+function go(x){$(x).scrollIntoView({behavior:'smooth'})}
+function quick(x){$('q').value=x;buscar()}
+function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u){try{const p=new URL(u);return(p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch{return''}}
+
+function guardarClave(){let k=$('api').value.trim();if(!k)return $('claveEstado').textContent='Pegá una clave primero.';localStorage.setItem('vertice_api',k);$('claveEstado').textContent='Clave guardada en este dispositivo.'}
+function borrarClave(){localStorage.removeItem('vertice_api');$('api').value='';$('claveEstado').textContent='Clave eliminada.'}
+
+async function buscar(){
+  let q=$('q').value.trim(),k=localStorage.getItem('vertice_api');
+  if(!q)return $('estado').textContent='Escribí un tema.';
+  if(!k){$('estado').textContent='Primero configurá tu clave API.';go('ajustes');return}
+  $('estado').textContent='Buscando…';
+  try{
+    let u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&safeSearch=moderate&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(k);
+    let r=await fetch(u),d=await r.json();
+    if(!r.ok)throw Error(d.error?.message||'Error de API');
+    let items=(d.items||[]).filter(v=>v?.id?.videoId);
+    $('resultados').innerHTML=items.map(v=>{
+      let id=v.id.videoId,t=v.snippet?.title||'Video',ch=v.snippet?.channelTitle||'Canal';
+      let thumb=safeUrl(v.snippet?.thumbnails?.medium?.url||v.snippet?.thumbnails?.default?.url||'');
+      let media=thumb?`<img src="${esc(thumb)}" alt="${esc(t)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px">`:`<div class="thumb">▶</div>`;
+      return `<article class="panel">${media}<h3>${esc(t)}</h3><p class="small">${esc(ch)}</p><button type="button" class="primary" onclick="play('${esc(id)}', this.dataset.title)" data-title="${esc(t)}">Reproducir</button> <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}">YouTube ↗</a></article>`;
+    }).join('')||'Sin resultados';
+    $('estado').textContent='Resultados: '+(d.items||[]).length;
+  }catch(e){$('estado').textContent='Error: '+e.message}
+}
+
+function play(id,t){
+  if(!id){$('estado').textContent='No se pudo identificar el video. Volvé a buscar e intentá otra vez.';return}
+  $('titulo').textContent=t||'Video seleccionado';
+  $('player').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0';
+  $('abrirYoutube').href='https://www.youtube.com/watch?v='+encodeURIComponent(id);
+  $('playerBox').classList.remove('hidden');
+  $('playerBox').scrollIntoView({behavior:'smooth'});
+}
+
+let ultimoTituloGenerado='',ultimaDescGenerada='';
+function loadIdeas(){
+  try{
+    let parsed=JSON.parse(localStorage.getItem('vertice_ideas')||'[]');
+    return Array.isArray(parsed)?parsed:[];
+  }catch{return[]}
+}
+let ideas=loadIdeas();
+
+function persistir(){
+  try{localStorage.setItem('vertice_ideas',JSON.stringify(ideas))}catch{}
+  render();
+}
+
+function crearIdea(){
+  let t=$('tema').value.trim()||'un tema sorprendente',s=$('estilo').value,f=$('formato').value;
+  let ini={'Impactante':'La verdad que casi nadie conoce sobre','Educativo':'Aprendé lo esencial sobre','Misterioso':'El misterio detrás de','Humorístico':'Lo que pasa cuando intentás entender','Cinematográfico':'Una historia visual sobre'}[s]||'Idea sobre';
+  let idea=ini+' '+t;
+  $('ideaOut').innerHTML=`<div class="panel"><b>${esc(f)} · ${esc(s)}</b><h3>${esc(idea)}</h3><p>Gancho: “¿Sabías esto sobre ${esc(t)}?”</p><p>Estructura: pregunta inicial, tres puntos visuales y cierre memorable.</p><button type="button" id="btnGuardarIdea">Guardar idea</button></div>`;
+  $('btnGuardarIdea').onclick=()=>guardarIdea(idea);
+}
+
+function crearTexto(){
+  let s=$('resumen').value.trim();
+  if(!s)return $('textoOut').textContent='Escribí un resumen primero.';
+  let t=s.length>58?s.slice(0,55)+'…':s;
+  let d='En este video exploramos '+s+'. Mirá hasta el final y contame qué te pareció.\n\n#Vertice #Videos';
+  ultimoTituloGenerado=t;
+  ultimaDescGenerada=d;
+  $('textoOut').innerHTML=`<b>Título</b><p>${esc(t)}</p><button type="button" onclick="copiar(ultimoTituloGenerado)">Copiar título</button><b>Descripción</b><p>${esc(d)}</p><button type="button" onclick="copiar(ultimaDescGenerada)">Copiar descripción</button>`;
+}
+
+function copiar(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>alert('Copiado')).catch(()=>alert(t));
+  }else{alert(t)}
+}
+
+function guardarIdea(t){ideas.unshift({t,fecha:new Date().toLocaleDateString('es-AR')});persistir()}
+
+function render(){
+  $('guardadas').innerHTML=ideas.length?ideas.map((x,i)=>`<p>${esc(x.t)} <span class="small">${esc(x.fecha)}</span> <button type="button" onclick="quitar(${i})">Quitar</button></p>`).join(''):'Todavía no guardaste ideas.';
+}
+
+function quitar(i){ideas.splice(i,1);persistir()}
+function vaciar(){if(confirm('¿Borrar todas las ideas?')){ideas=[];persistir()}}
+function exportar(){
+  if(!ideas.length)return alert('No hay ideas guardadas');
+  let b=new Blob([ideas.map((x,i)=>(i+1)+'. '+x.t).join('\n')],{type:'text/plain'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vertice-ideas.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+if(localStorage.getItem('vertice_api'))$('claveEstado').textContent='Hay una clave guardada.';
+render();
+</script></body></html>
